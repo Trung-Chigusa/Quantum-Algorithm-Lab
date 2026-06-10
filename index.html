@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quantum Algorithm Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">ψ</div>
+          <div class="brand-copy">
+            <h1 data-i18n="appTitle">Quantum Algorithm Lab</h1>
+            <p data-i18n="appTagline">
+              Mô phỏng Grover và Shor bằng hình ảnh, bước chạy và diễn giải song ngữ.
+            </p>
+          </div>
+        </div>
+
+        <div class="top-actions" aria-label="Language">
+          <div class="segmented" role="group" aria-label="Language selector">
+            <button class="segment-button is-active" type="button" data-lang="vi">VI</button>
+            <button class="segment-button" type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <nav class="algorithm-nav" aria-label="Algorithms">
+          <button class="algorithm-tab is-active" type="button" data-algo="grover">
+            <span class="tab-symbol" aria-hidden="true">G</span>
+            <span class="tab-copy">
+              <strong data-i18n="navGrover">Grover</strong>
+              <small data-i18n="navGroverSub">Khuếch đại xác suất tìm kiếm</small>
+            </span>
+          </button>
+
+          <button class="algorithm-tab" type="button" data-algo="shor">
+            <span class="tab-symbol" aria-hidden="true">S</span>
+            <span class="tab-copy">
+              <strong data-i18n="navShor">Shor</strong>
+              <small data-i18n="navShorSub">Tìm chu kỳ để phân tích thừa số</small>
+            </span>
+          </button>
+        </nav>
+
+        <section class="main-panel" aria-live="polite">
+          <div class="panel-header">
+            <div>
+              <p class="kicker" id="algorithmLabel">Thuật toán lượng tử</p>
+              <h2 id="algorithmTitle">Grover's Algorithm</h2>
+              <p id="algorithmSubtitle">
+                Tìm một mục được đánh dấu bằng cách tăng biên độ xác suất của nó.
+              </p>
+            </div>
+            <div class="metric-strip" id="metricStrip"></div>
+          </div>
+
+          <section class="workspace-panel controls-panel">
+            <div class="section-heading">
+              <h3 data-i18n="controlsTitle">Điều khiển mô phỏng</h3>
+              <p id="controlsHint">Chọn kích thước bài toán, sau đó chạy từng bước.</p>
+            </div>
+            <div id="controls"></div>
+          </section>
+
+          <div class="visual-grid">
+            <section class="workspace-panel diagram-panel">
+              <div class="section-heading">
+                <h3 id="diagramHeading">Sơ đồ mạch</h3>
+                <p id="diagramSubheading">Một mạch trực giác, không phải bản triển khai phần cứng đầy đủ.</p>
+              </div>
+              <div class="diagram-stage" id="circuitDiagram"></div>
+            </section>
+
+            <section class="workspace-panel simulation-panel">
+              <div class="section-heading">
+                <h3 id="visualHeading">Mô phỏng</h3>
+                <p id="visualSubheading">Quan sát trạng thái thay đổi khi thuật toán chạy.</p>
+              </div>
+              <div class="simulation-stage" id="visualization"></div>
+            </section>
+          </div>
+
+          <section class="workspace-panel steps-panel">
+            <div class="section-heading">
+              <h3 id="stepsHeading">Diễn giải từng bước</h3>
+              <p id="stepsSubheading">Mỗi bước nối trực tiếp với phần mô phỏng phía trên.</p>
+            </div>
+            <div class="step-list" id="stepList"></div>
+          </section>
+        </section>
+
+        <aside class="explain-panel">
+          <section>
+            <p class="kicker" data-i18n="methodKicker">Phương thức hoạt động</p>
+            <h3 id="methodTitle">Ý tưởng cốt lõi</h3>
+            <div class="method-copy" id="methodCopy"></div>
+          </section>
+
+          <section>
+            <p class="kicker" data-i18n="conceptKicker">Bảng thuật ngữ</p>
+            <dl class="concept-list" id="conceptList"></dl>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
